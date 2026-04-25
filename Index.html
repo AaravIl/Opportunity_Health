@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21-Day Transformation Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f3ee;
+    --orange: #ff5c00;
+    --grey: #1e1e1e;
+    --mid: #2e2e2e;
+    --muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* LANGUAGE TOGGLE BAR */
+  .lang-bar {
+    background: #111;
+    border-bottom: 1px solid #222;
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .lang-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .lang-toggle {
+    display: flex;
+    background: var(--grey);
+    border-radius: 30px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 6px 18px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.22s;
+  }
+  .lang-btn.active { background: var(--orange); color: #fff; }
+  .lang-btn:hover:not(.active) { color: var(--white); }
+
+  /* Language switching */
+  body.english  [data-hi] { display: none !important; }
+  body.hinglish [data-en] { display: none !important; }
+
+  /* HEADER */
+  header {
+    position: relative;
+    padding: 70px 40px 60px;
+    background: var(--grey);
+    border-bottom: 3px solid var(--orange);
+    overflow: hidden;
+  }
+  header::before {
+    content: "21";
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38vw;
+    color: rgba(255,92,0,0.05);
+    position: absolute;
+    top: -10%; right: -5%;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    margin-bottom: 18px;
+  }
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    max-width: 700px;
+  }
+  header h1 span { color: var(--orange); }
+  header p.subtitle {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  main { max-width: 960px; margin: 0 auto; padding: 60px 30px 80px; }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--mid); }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--white);
+    margin-bottom: 28px;
+    line-height: 1;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    margin-bottom: 70px;
+  }
+  .pillar {
+    background: var(--grey);
+    padding: 34px 28px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .pillar:hover { background: var(--mid); }
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--orange);
+    opacity: 0.25;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .pillar h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .pillar p { font-size: 0.88rem; line-height: 1.75; color: #aaa; }
+  .pillar-accent {
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--orange);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .pillar:hover .pillar-accent { opacity: 1; }
+
+  .steps { display: flex; flex-direction: column; gap: 2px; margin-bottom: 70px; }
+  .step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    background: var(--grey);
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .step:hover { background: var(--mid); }
+  .step-icon {
+    background: var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; min-height: 80px;
+  }
+  .step-body { padding: 22px 24px; }
+  .step-body strong {
+    display: block; font-size: 0.95rem; font-weight: 700;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .step-body p { font-size: 0.84rem; color: #999; line-height: 1.65; }
+
+  .points-section { margin-bottom: 70px; }
+  .points-grid { display: grid; grid-template-columns: 1fr auto; gap: 2px; }
+  .pt-row { display: contents; }
+  .pt-label, .pt-score {
+    background: var(--grey);
+    padding: 16px 22px;
+    font-size: 0.875rem;
+    transition: background 0.2s;
+  }
+  .pt-label { color: #ccc; }
+  .pt-score {
+    color: var(--orange);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    text-align: right;
+    min-width: 80px;
+  }
+  .pt-row:hover .pt-label, .pt-row:hover .pt-score { background: var(--mid); }
+  .pt-header .pt-label, .pt-header .pt-score {
+    background: var(--orange); color: #fff;
+    font-weight: 700; font-size: 0.75rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .pt-total .pt-label, .pt-total .pt-score {
+    background: #1a1a1a;
+    border-top: 1px solid var(--orange);
+    color: var(--orange); font-weight: 700;
+  }
+
+  .awards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2px; margin-bottom: 70px;
+  }
+  .award {
+    background: var(--grey); padding: 30px 24px;
+    text-align: center; transition: background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .award::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--orange);
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+  .award:hover::after { transform: scaleX(1); }
+  .award:hover { background: var(--mid); }
+  .award-icon { font-size: 2rem; margin-bottom: 12px; }
+  .award h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; color: var(--white);
+    letter-spacing: 0.04em; margin-bottom: 8px;
+  }
+  .award p { font-size: 0.82rem; color: #888; line-height: 1.6; }
+
+  .callout {
+    background: var(--orange); padding: 36px 32px;
+    margin-bottom: 70px; position: relative; overflow: hidden;
+  }
+  .callout::before {
+    content: '₹'; font-family: 'Bebas Neue', sans-serif;
+    font-size: 14rem; position: absolute;
+    right: -20px; top: -30px;
+    color: rgba(0,0,0,0.1); pointer-events: none;
+  }
+  .callout h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; color: #fff; margin-bottom: 8px;
+  }
+  .callout p { color: rgba(255,255,255,0.85); font-size: 0.92rem; line-height: 1.7; max-width: 480px; }
+
+  .app-box {
+    background: var(--grey); padding: 36px 32px;
+    border-left: 4px solid var(--orange); margin-bottom: 70px;
+  }
+  .app-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--white); margin-bottom: 14px;
+  }
+  .app-box p { color: #aaa; font-size: 0.9rem; line-height: 1.75; }
+  .app-box ul { margin-top: 14px; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .app-box li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: #bbb; line-height: 1.6; }
+  .app-box li::before { content: '→'; color: var(--orange); font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+
+  footer {
+    border-top: 1px solid var(--mid);
+    padding: 28px 40px; text-align: center;
+    color: var(--muted); font-size: 0.78rem; letter-spacing: 0.05em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  header, .pillar, .step, .award, .callout, .app-box { animation: fadeUp 0.5s ease both; }
+  .pillar:nth-child(2) { animation-delay: 0.07s; }
+  .pillar:nth-child(3) { animation-delay: 0.14s; }
+  .pillar:nth-child(4) { animation-delay: 0.21s; }
+</style>
+</head>
+<body class="english">
+
+<!-- LANGUAGE BAR -->
+<div class="lang-bar">
+  <span class="lang-label">Language:</span>
+  <div class="lang-toggle">
+    <button class="lang-btn active" id="btn-en" onclick="setLang('english')">English</button>
+    <button class="lang-btn" id="btn-hi" onclick="setLang('hinglish')">Hinglish</button>
+  </div>
+</div>
+
+<header>
+  <div class="tag">Senior Coach · Abhishek Surana</div>
+  <h1>21-Day <span>Transformation</span> Challenge</h1>
+  <p class="subtitle">
+    <span data-en>A complete guide to winning your fitness journey — mindset, daily tasks, points, and rewards.</span>
+    <span data-hi>Tumhari fitness journey mein winning ka pura guide — mindset, daily tasks, points, aur rewards.</span>
+  </p>
+</header>
+
+<main>
+
+  <!-- MINDSET -->
+  <div class="section-label">
+    <span data-en>Foundation</span><span data-hi>Bunyaad</span>
+  </div>
+  <h2>
+    <span data-en>The Winning Mindset</span><span data-hi>Winning Mindset Kya Hai</span>
+  </h2>
+  <p style="color:#aaa;font-size:0.9rem;line-height:1.8;max-width:680px;margin-bottom:36px;">
+    <span data-en>Every participant gets the same exercises, the same nutrition plan, and the same challenges. What separates winners is <em style="color:var(--white)">how they think and act</em>. Here are the four pillars:</span>
+    <span data-hi>Sabko same exercises milti hain, same nutrition plan milta hai, aur same challenges milte hain. Jo cheez winners ko alag banati hai woh hai <em style="color:var(--white)">unka sochne aur karne ka tarika</em>. Ye hain char pillars:</span>
+  </p>
+
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-accent"></div>
+      <div class="pillar-num">01</div>
+      <h3><span data-en>Positive Mindset</span><span data-hi>Positive Mindset</span></h3>
+      <p>
+        <span data-en>You can't control the result — only the effort. Convince yourself daily: <em style="color:var(--white)">"My result is coming."</em> Your subconscious listens to everything. Stop doubting by day 10 or 12 — push through instead.</span>
+        <span data-hi>Result tumhare haath mein nahi — effort tumhare haath mein hai. Khud se roz kaho: <em style="color:var(--white)">"Mera result aane wala hai."</em> Tumhara subconscious sab kuch sunta hai. 10-12 din baad doubt mat karo — push karte raho.</span>
+      </p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-accent"></div>
+      <div class="pillar-num">02</div>
+      <h3><span data-en>Right Attitude</span><span data-hi>Sahi Attitude</span></h3>
+      <p>
+        <span data-en>Focus on what <em style="color:var(--white)">you can do</em>, not excuses. Tasks feel hard? A coach only assigns tasks that are achievable. Treat every obstacle as a puzzle to solve.</span>
+        <span data-hi>Jo <em style="color:var(--white)">ho sakta hai</em> uspe focus karo, bahane mat dhundo. Task mushkil lag raha hai? Coach tab hi task deta hai jab woh possible ho. Har obstacle ko ek puzzle ki tarah solve karo.</span>
+      </p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-accent"></div>
+      <div class="pillar-num">03</div>
+      <h3><span data-en>Active Participation</span><span data-hi>Active Rehna</span></h3>
+      <p>
+        <span data-en>Stay engaged every single day. Active energy attracts positive results — like a radio locked on the right frequency. Tune into <em style="color:var(--white)">"I am getting healthier"</em> and stay there.</span>
+        <span data-hi>Roz active aur spirited rehna. Active energy positive results attract karti hai — jaise radio ki sahi frequency pe aana. Apna station set karo: <em style="color:var(--white)">"Main healthier hota/hoti ja raha/rahi hoon."</em></span>
+      </p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-accent"></div>
+      <div class="pillar-num">04</div>
+      <h3><span data-en>Set Clear Goals</span><span data-hi>Clear Goals Banao</span></h3>
+      <p>
+        <span data-en>You can't buy a train ticket without a destination. Work with your coach to set realistic goals. Trust their plan completely — it's built around your health.</span>
+        <span data-hi>Railway station pe bina destination bataye ticket nahi milti. Usi tarah bina goal ke result kaise aayega? Coach ke saath milke goals set karo aur unpe trust karo — plan tumhare health ke hisaab se hi banaya gaya hai.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- SETUP -->
+  <div class="section-label">
+    <span data-en>Day One Setup</span><span data-hi>Pehle Din Ki Taiyari</span>
+  </div>
+  <h2>
+    <span data-en>Before You Begin</span><span data-hi>Shuru Karne Se Pehle</span>
+  </h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">🏷️</div>
+      <div class="step-body">
+        <strong><span data-en>Get Your Challenge Logo</span><span data-hi>Apna Challenge Logo Lo</span></strong>
+        <p>
+          <span data-en>A unique logo/code will be shared in your group. Print it or write it on paper and stick it on your wall.</span>
+          <span data-hi>Tumhare group mein ek unique logo/code share kiya jaayega. Use print karo ya paper pe likho aur wall pe chipka do.</span>
+        </p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">📸</div>
+      <div class="step-body">
+        <strong><span data-en>Take 3 Before Photos (Day 1)</span><span data-hi>3 Before Photos Lo (Pehle Din)</span></strong>
+        <p>
+          <span data-en>Front, back, and side — full body, head to toe. Wear fitted clothes. Take the same photos in the same outfit on Day 21.</span>
+          <span data-hi>Front, back, aur side — puri body, sir se paon tak. Fitted kapde pehno. Day 21 pe bhi same kapdon mein same photos leni hain.</span>
+        </p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">🔒</div>
+      <div class="step-body">
+        <strong><span data-en>Privacy is Guaranteed</span><span data-hi>Privacy Ki Guarantee Hai</span></strong>
+        <p>
+          <span data-en>Photos are never shared publicly. Add an emoji over sensitive areas if uncomfortable. You can always request a same-gender coach.</span>
+          <span data-hi>Photos kabhi bhi publicly share nahi hoti. Agar uncomfortable feel ho toh sensitive areas pe emoji laga sakte ho. Same-gender coach ke liye request kar sakte ho.</span>
+        </p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-icon">💬</div>
+      <div class="step-body">
+        <strong><span data-en>Join the Group</span><span data-hi>Group Join Karo</span></strong>
+        <p>
+          <span data-en>All updates, videos, and coach posts will be in your challenge group. Ask your coach for the link if you haven't received it.</span>
+          <span data-hi>Saari updates, videos, aur coach ke posts tumhare challenge group mein milenge. Agar link nahi mila toh coach se maango.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POINTS -->
+  <div class="points-section">
+    <div class="section-label">
+      <span data-en>Scoring System</span><span data-hi>Points System</span>
+    </div>
+    <h2>
+      <span data-en>Daily Points (Max 273 over 21 Days)</span>
+      <span data-hi>Daily Points (21 Dino Mein Max 273)</span>
+    </h2>
+    <p style="color:#aaa;font-size:0.88rem;margin-bottom:22px;line-height:1.7;">
+      <span data-en>Think of it like a game — collect as many points as possible. Post a photo in the group for each activity.</span>
+      <span data-hi>Isko ek game ki tarah socho — roz zyada se zyada points collect karo. Har activity ki photo group mein daalo.</span>
+    </p>
+
+    <div class="points-grid">
+      <div class="pt-row pt-header">
+        <div class="pt-label"><span data-en>Activity</span><span data-hi>Activity</span></div>
+        <div class="pt-score"><span data-en>Pts</span><span data-hi>Pts</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Attend Morning Health Club (video on, nutrition ready)</span><span data-hi>Morning Health Club attend karo (video on, nutrition ready)</span></div>
+        <div class="pt-score">2</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Morning Refresh photo posted</span><span data-hi>Morning Refresh ki photo daalo</span></div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Exercise (live or via WeDo Transformations App + screenshot)</span><span data-hi>Exercise karo (live ya WeDo Transformations App se + screenshot)</span></div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Morning Nutritional Shake photo posted</span><span data-hi>Morning Nutritional Shake ki photo daalo</span></div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Morning Snack photo posted</span><span data-hi>Morning Snack ki photo daalo</span></div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label">
+          <span data-en>Lunch with salad photo posted</span>
+          <span data-hi>Salad ke saath lunch ki photo daalo</span>
+          <span style="font-size:0.75rem;color:#666;display:block;margin-top:2px;">
+            <span data-en>(0.5 pts without salad)</span>
+            <span data-hi>(salad ke bina 0.5 pts)</span>
+          </span>
+        </div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Evening Snack photo posted</span><span data-hi>Evening Snack ki photo daalo</span></div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Positive Health Sharing (any win — healthy choice, stamina gain, etc.)</span><span data-hi>Positive Health Sharing (koi bhi jeet — healthy khana, stamina badhi, etc.)</span></div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Evening Refresh photo posted</span><span data-hi>Evening Refresh ki photo daalo</span></div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Dinner Shake photo posted</span><span data-hi>Dinner Shake ki photo daalo</span></div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Attend 8:30 PM Dinner Call (with photo)</span><span data-hi>Raat 8:30 baje ka Dinner Call attend karo (photo ke saath)</span></div>
+        <div class="pt-score">1</div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-label"><span data-en>Cook from Recipe Book (extra point on top of meal point)</span><span data-hi>Recipe Book se dish banao (meal point ke upar extra point)</span></div>
+        <div class="pt-score">+1</div>
+      </div>
+      <div class="pt-row pt-total">
+        <div class="pt-label"><span data-en>Total Possible (21 days)</span><span data-hi>21 Dino Mein Total</span></div>
+        <div class="pt-score">273</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY CHALLENGES -->
+  <div class="section-label">
+    <span data-en>Weekly</span><span data-hi>Hafte Ke</spa
